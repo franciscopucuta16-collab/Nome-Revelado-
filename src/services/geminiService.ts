@@ -4,9 +4,14 @@ let aiClient: GoogleGenAI | null = null;
 
 function getAiClient(): GoogleGenAI {
   if (!aiClient) {
-    const apiKey = process.env.GEMINI_API_KEY;
+    // Tenta obter a chave da API de diferentes formas para garantir compatibilidade (Local, AI Studio, Netlify)
+    const apiKey = 
+      (typeof process !== 'undefined' && process.env && process.env.GEMINI_API_KEY) || 
+      (import.meta.env && import.meta.env.VITE_GEMINI_API_KEY) || 
+      "";
+
     if (!apiKey) {
-      throw new Error("A chave da API do Gemini não foi encontrada. Por favor, configure-a no painel de Secrets.");
+      throw new Error("A chave da API do Gemini não foi encontrada. Por favor, configure-a nas variáveis de ambiente (VITE_GEMINI_API_KEY no Netlify ou GEMINI_API_KEY).");
     }
     aiClient = new GoogleGenAI({ apiKey });
   }

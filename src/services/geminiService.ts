@@ -7,7 +7,7 @@ function getAiClient(): GoogleGenAI {
     // Tenta obter a chave da API de diferentes formas para garantir compatibilidade (Local, AI Studio, Netlify)
     const apiKey = 
       (typeof process !== 'undefined' && process.env && process.env.GEMINI_API_KEY) || 
-      (import.meta.env && import.meta.env.VITE_GEMINI_API_KEY) || 
+      ((import.meta as any).env && (import.meta as any).env.VITE_GEMINI_API_KEY) || 
       "";
 
     if (!apiKey) {
